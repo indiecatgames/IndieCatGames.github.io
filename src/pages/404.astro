@@ -49,6 +49,54 @@ import { url } from "@/utils/url-utils";
     </div>
 </MainGridLayout>
 
+<script is:inline>
+	// 旧版 VuePress 站点地址 → 新版 Firefly 地址（静态站无法 301，此处用 JS 跳转）
+	(() => {
+		const legacyMap = {
+			"/zh/": "/",
+			"/zh/about/": "/about/",
+			"/zh/fab/": "/projects/",
+			"/zh/fab/plugins/": "/projects/",
+			"/zh/fab/assets/": "/projects/assets/",
+			"/zh/fab/plugins/imgui/": "/posts/imgui/overview/",
+			"/zh/fab/plugins/imgui/introduce.html": "/posts/imgui/introduce/",
+			"/zh/fab/plugins/imgui/quickstart/": "/posts/imgui/quickstart/",
+			"/zh/fab/plugins/imgui/config/": "/posts/imgui/config/",
+			"/zh/fab/plugins/imgui/changelog/": "/posts/imgui/changelog/",
+			"/zh/guide/": "/posts/guide/getting-started/",
+			"/zh/guide/getting-started.html": "/posts/guide/getting-started/",
+			"/zh/guide/installation.html": "/posts/guide/installation/",
+			"/zh/guide/faq.html": "/posts/guide/faq/",
+			"/zh/opensource/": "/posts/opensource/",
+			"/zh/games/": "/posts/games/",
+			"/zh/changelog/": "/posts/imgui/changelog/",
+			"/fab/": "/projects/",
+			"/fab/plugins/": "/projects/",
+			"/fab/assets/": "/projects/assets/",
+			"/fab/plugins/imgui/": "/posts/imgui/overview/",
+			"/fab/plugins/imgui/introduce.html": "/posts/imgui/introduce/",
+			"/fab/plugins/imgui/quickstart/": "/posts/imgui/quickstart/",
+			"/fab/plugins/imgui/config/": "/posts/imgui/config/",
+			"/fab/plugins/imgui/changelog/": "/posts/imgui/changelog/",
+			"/guide/": "/posts/guide/getting-started/",
+			"/guide/getting-started.html": "/posts/guide/getting-started/",
+			"/guide/installation.html": "/posts/guide/installation/",
+			"/guide/faq.html": "/posts/guide/faq/",
+			"/opensource/": "/posts/opensource/",
+			"/games/": "/posts/games/",
+			"/changelog/": "/posts/imgui/changelog/",
+		};
+		const path = location.pathname;
+		const target =
+			legacyMap[path] ||
+			legacyMap[path.replace(/\/+$/, "") + "/"] ||
+			legacyMap[path.replace(/\/+$/, "")];
+		if (target && target !== path) {
+			location.replace(target + location.search + location.hash);
+		}
+	})();
+</script>
+
 <style>
     /* 添加一些动画效果 */
     .card-base {

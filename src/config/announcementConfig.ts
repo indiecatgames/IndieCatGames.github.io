@@ -5,7 +5,8 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "",
 
 	// 公告内容
-	content: "欢迎来到我的博客！这是一则示例公告。",
+	content:
+		"IndieCat Games —— Unreal Engine 插件与游戏开发。所有插件支持 UE 4.26–5.7，持续更新。",
 
 	// 是否允许用户关闭公告
 	closable: true,
@@ -14,9 +15,9 @@ export const announcementConfig: AnnouncementConfig = {
 		// 启用链接
 		enable: true,
 		// 链接文本
-		text: "了解更多",
+		text: "浏览产品",
 		// 链接 URL
-		url: "/about/",
+		url: "/projects/",
 		// 内部链接
 		external: false,
 	},
