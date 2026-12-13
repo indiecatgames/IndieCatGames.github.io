@@ -2,6 +2,7 @@
 title: IndieCat · Fab 商店产品
 published: 2026-12-01
 description: IndieCat Games 的 Fab 商店产品与服务：Unreal Engine 插件、多版本支持、生产级流水线与开源计划。
+image: "/assets/images/covers/indiecat-products.jpg"
 tags: [IndieCat, Unreal Engine, Fab, UE插件]
 category: IndieCat
 lang: zh-CN

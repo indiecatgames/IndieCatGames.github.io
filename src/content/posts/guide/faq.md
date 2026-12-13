@@ -2,6 +2,7 @@
 title: 常见问题
 published: 2026-04-10
 description: IndieCat Games 插件常见问题：Bug 反馈、平台支持、商业授权、更新频率与功能需求。
+image: "/assets/images/covers/guide/faq.jpg"
 tags: [Unreal Engine, 指南, FAQ]
 category: 指南
 lang: zh-CN

@@ -2,6 +2,7 @@
 title: 更新日志
 published: 2026-05-18
 description: Unreal ImGui 更新日志：v2.0 全版本交叉打包流水线、v1.2 首次 Fab 发布、v1.0 公开发布。
+image: "/assets/images/covers/imgui/changelog.jpg"
 tags: [Unreal Engine, ImGui, 更新日志, 版本]
 category: ImGui
 lang: zh-CN

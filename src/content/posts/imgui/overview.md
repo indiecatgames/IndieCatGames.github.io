@@ -2,6 +2,7 @@
 title: Unreal ImGui 插件概览
 published: 2026-05-18
 description: Dear ImGui 集成插件概览：功能特性、引擎兼容性、版本信息与完整文档入口。
+image: "/assets/images/covers/imgui/overview.jpg"
 tags: [Unreal Engine, ImGui, UE插件, Fab]
 category: ImGui
 lang: zh-CN

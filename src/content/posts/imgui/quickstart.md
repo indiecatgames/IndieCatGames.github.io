@@ -2,6 +2,7 @@
 title: 快速使用
 published: 2026-05-18
 description: 几分钟内上手 Unreal ImGui：从 Fab 商店或手动安装、快速测试与输入模式配置。
+image: "/assets/images/covers/imgui/quickstart.jpg"
 tags: [Unreal Engine, ImGui, 快速开始, 安装]
 category: ImGui
 lang: zh-CN

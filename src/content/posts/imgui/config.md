@@ -2,6 +2,7 @@
 title: 配置
 published: 2026-05-18
 description: Unreal ImGui 插件配置：输入、显示、字体、引擎版本与 C++ 标准设置。
+image: "/assets/images/covers/imgui/config.jpg"
 tags: [Unreal Engine, ImGui, 配置, 插件设置]
 category: ImGui
 lang: zh-CN

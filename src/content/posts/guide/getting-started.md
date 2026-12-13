@@ -2,6 +2,7 @@
 title: 快速开始
 published: 2026-04-10
 description: 在 Unreal Engine 项目中安装并开始使用 IndieCat Games 插件的完整步骤。
+image: "/assets/images/covers/guide/getting-started.jpg"
 tags: [Unreal Engine, 指南, 快速开始]
 category: 指南
 lang: zh-CN

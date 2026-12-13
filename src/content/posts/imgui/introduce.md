@@ -2,6 +2,7 @@
 title: 使用手册
 published: 2026-05-18
 description: Unreal ImGui 使用手册：项目背景、Fork 改进、进阶用法、自定义字体与许可证。
+image: "/assets/images/covers/imgui/introduce.jpg"
 tags: [Unreal Engine, ImGui, 使用手册, C++]
 category: ImGui
 lang: zh-CN

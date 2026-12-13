@@ -2,6 +2,7 @@
 title: 安装说明
 published: 2026-04-10
 description: IndieCat Games 插件的详细安装指南：引擎兼容性对照表与常见安装问题排查。
+image: "/assets/images/covers/guide/installation.jpg"
 tags: [Unreal Engine, 指南, 安装]
 category: 指南
 lang: zh-CN
