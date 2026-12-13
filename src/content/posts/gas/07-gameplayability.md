@@ -1,47 +1,13 @@
 ---
-title: 07 | GameplayAbility — 技能激活与核心框架 (上)
+title: "07 | GameplayAbility — 技能激活与核心框架 (上)"
 published: 2026-12-13
-description: GA 的激活框架 —— Spec / Handle / Instance 三层模型、四维策略枚举、CanActivateAbility 检查链、CommitAbility 与 EndAbility 的源码级拆解。
+description: "GA 的激活框架 —— Spec / Handle / Instance 三层模型、四维策略枚举、CanActivateAbility 检查链、CommitAbility 与 EndAbility 的源码级拆解"
 image: "/assets/images/covers/gas/07-gameplayability.jpg"
 tags: [Unreal Engine, GAS, GameplayAbility, 源码解析]
 category: GAS
 lang: zh-CN
 series: UE5 GAS源码解析
 seriesOrder: 7
----
-
-# 07 | GameplayAbility — 技能激活与核心框架 (上)
-
-> **本篇**：GA 的激活框架 —— Spec / Handle / Instance 三层模型、四维策略枚举、`CanActivateAbility` 检查链、`CommitAbility` 与 `EndAbility` 的源码级拆解
-
-> **系列**: 《Inside GAS》— UE5 GameplayAbilitySystem 源码深度分析  
-> **难度**: 🔵 核心 → 🔴 源码  
-> **字数**: ~6500  
-> **前置**: 06-GameplayEffect  
-> **源码路径**: `Engine/Plugins/Runtime/GameplayAbilities/Source/GameplayAbilities/Public/Abilities/GameplayAbility.h`
-
----
-
-> **系列导航**
-> 
-> | 阶段 | 篇章 | 内容 | 状态 |
-> |------|------|------|------|
-> | 🟢 基础 | 01 | GAS 总览与核心架构 | ✅ |
-> | | 02 | ASC — 核心调度器 | ✅ |
-> | | 03 | GameplayTags — 通用语言 | ✅ |
-> | | 04 | AttributeSet — 属性定义与复制 | ✅ |
-> | 🔵 核心 | 05 | GameplayEffect — 效果与计算 (上) | ✅ |
-> | | 06 | GameplayEffect — 效果与计算 (下) | ✅ |
-> | | **07** | **GameplayAbility — 技能激活与核心框架 (上)** | ✅ |
-> | | 08 | GameplayAbility — Task/输入/预测 (下) | 📝 |
-> | | 09 | GameplayCue — 表现层触发机制 | 📝 |
-> | 🔴 高级 | 10 | Prediction — 预测与回滚 | 📝 |
-> | | 11 | GE Components — 组件化架构演进 | 📝 |
-> | | 12 | Network & Serial — 网络序列化 | 📝 |
-> | | 13 | Targeting — 瞄准系统 | 📝 |
-> | | 14 | Debug & Optimization — 调试与优化 | 📝 |
-> | | 15 | 终篇回顾 — 全景复习 | 📝 |
-
 ---
 
 ## 一、问题驱动：GE 管属性，那"放技能"这件事谁管？
@@ -75,7 +41,7 @@ seriesOrder: 7
 
 这里有个新手常见的误区：**`UGameplayAbility` 本身是个 `UCLASS`，有 CDO（Class Default Object）**。你配的所有属性（冷却 GE 类、消耗 GE 类、Tag 要求）都存在 CDO 上。Spec 里的 `Ability` 字段引用的是这个 CDO，而"激活"时真正被调用逻辑的，是根据实例化策略拿到的实例。
 
-![GA 三层模型与四维策略枚举 —— Handle（句柄）→ Spec（档案）→ Instance（执行体）三级结构，以及定义于 GameplayAbilityTypes.h 的四个策略枚举（含常被遗漏的 NetSecurityPolicy）](diagrams/class-ga-three-layer.png)
+![GA 三层模型与四维策略枚举 —— Handle（句柄）→ Spec（档案）→ Instance（执行体）三级结构，以及定义于 GameplayAbilityTypes.h 的四个策略枚举（含常被遗漏的 NetSecurityPolicy）](07-gameplayability/class-ga-three-layer.png)
 
 ---
 
@@ -239,7 +205,7 @@ TryActivateAbility(Handle)
           └─ ActivateAbility(...)         // 虚函数 → 蓝图 K2_ActivateAbility
 ```
 
-![GA 激活链路四段式 —— 检查（无副作用）→ 执行（产生副作用）→ 提交（CommitAbility）→ 结束（EndAbility），其中 CommitCheck/CommitExecute 均遵循"先冷却后消耗"的顺序](diagrams/flow-activation.png)
+![GA 激活链路四段式 —— 检查（无副作用）→ 执行（产生副作用）→ 提交（CommitAbility）→ 结束（EndAbility），其中 CommitCheck/CommitExecute 均遵循"先冷却后消耗"的顺序](07-gameplayability/flow-activation.png)
 
 ### 5.1 入口：TryActivateAbility
 
