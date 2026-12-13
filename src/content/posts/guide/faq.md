@@ -11,7 +11,7 @@ seriesOrder: 3
 
 ## 如何报告 Bug？
 
-在 [GitHub Issues](https://github.com/IndieCatGames/ImGui/issues) 提交，附上：
+在 [GitHub Issues](https://github.com/indiecatgames/ImGui/issues) 提交，附上：
 
 - UE 版本
 - 插件版本
@@ -32,4 +32,4 @@ seriesOrder: 3
 
 ## 可以提功能需求吗？
 
-当然。在 [GitHub Issues](https://github.com/IndieCatGames/ImGui/issues) 创建功能请求或直接联系我们。
+当然。在 [GitHub Issues](https://github.com/indiecatgames/ImGui/issues) 创建功能请求或直接联系我们。

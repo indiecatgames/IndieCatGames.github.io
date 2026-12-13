@@ -2,7 +2,7 @@
 
 **游戏开发者 · Fab 商店卖家 · 独立开发者**
 
-[GitHub](https://github.com/IndieCatGames) · [Fab 商店](https://www.fab.com/sellers/IndieCat)
+[GitHub](https://github.com/indiecatgames) · [Fab 商店](https://www.fab.com/sellers/IndieCat)
 
 ---
 
@@ -51,7 +51,7 @@
 
 ### 🐙 GitHub
 
-**IndieCatGames** · [github.com/IndieCatGames](https://github.com/IndieCatGames)
+**IndieCatGames** · [github.com/indiecatgames](https://github.com/indiecatgames)
 
 *所有开源项目、插件源码和文档。*
 

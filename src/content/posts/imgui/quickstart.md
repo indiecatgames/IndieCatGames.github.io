@@ -23,7 +23,7 @@ seriesOrder: 2
 
 ### 手动安装
 
-1. 从 [GitHub Releases](https://github.com/IndieCatGames) 下载
+1. 从 [GitHub Releases](https://github.com/indiecatgames) 下载
 2. 解压到项目的 `Plugins/` 文件夹：
 
 ```

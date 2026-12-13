@@ -21,7 +21,7 @@ link:
     value: "/posts/imgui/overview/"
   - label: "GitHub"
     icon: "fa7-brands:github"
-    value: "https://github.com/IndieCatGames"
+    value: "https://github.com/indiecatgames"
 ---
 
 ## 功能特性
