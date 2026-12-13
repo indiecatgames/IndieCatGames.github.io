@@ -2,6 +2,15 @@ import { expect, test } from "@playwright/test";
 
 const article = "/posts/code-examples/";
 
+// 这篇示例文章属于上游演示内容，本仓库可能没有收录；缺失时跳过而不是判失败
+test.beforeEach(async ({ request }) => {
+	const response = await request.get(article);
+	test.skip(
+		!response.ok(),
+		`${article} 不存在（上游示例文章未收录），跳过代码分组测试`,
+	);
+});
+
 test("compact tabs maintain one keyboard stop and hide only inactive panels", async ({
 	page,
 }) => {
