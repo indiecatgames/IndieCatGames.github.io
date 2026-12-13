@@ -211,7 +211,7 @@ async function main(): Promise<void> {
 	await fs.mkdir(path.dirname(OUTPUT_FILE), { recursive: true });
 	await fs.writeFile(
 		OUTPUT_FILE,
-		`${JSON.stringify(cache, null, 2)}\n`,
+		`${JSON.stringify(cache, null, "\t")}\n`,
 		"utf-8",
 	);
 	console.log(

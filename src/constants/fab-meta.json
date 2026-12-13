@@ -1,9 +1,9 @@
 {
-  "unreal-imgui": {
-    "type": "工具与插件 · 引擎工具",
-    "rating": 5,
-    "ratingCount": 2,
-    "updated": "2026-05-07",
-    "cover": "unreal-imgui-cover.webp"
-  }
+	"unreal-imgui": {
+		"type": "工具与插件 · 引擎工具",
+		"rating": 5,
+		"ratingCount": 2,
+		"updated": "2026-05-07",
+		"cover": "unreal-imgui-cover.webp"
+	}
 }

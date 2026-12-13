@@ -1,9 +1,9 @@
 ---
 import { render } from "astro:content";
 import Markdown from "@components/common/Markdown.astro";
+import fabStoreMeta from "@constants/fab-meta.json";
 import { Icon } from "astro-icon/components";
 import CoverImage from "@/components/common/CoverImage.astro";
-import fabStoreMeta from "@constants/fab-meta.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import { getSortedFabs } from "@/utils/content-utils";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
@@ -55,10 +55,7 @@ const fabUpdated = store?.updated
 // OG 元数据用绝对 URL；页面内封面由 <CoverImage> 用原始 src + basePath 解析（同项目页）
 const coverOg = await resolveProjectImageAbsolute(coverImage, entry.filePath);
 // 灯箱用的同源可加载 URL（本地调试不指向远程域名）
-const coverLightboxSrc = await resolveProjectImage(
-	coverImage,
-	entry.filePath,
-);
+const coverLightboxSrc = await resolveProjectImage(coverImage, entry.filePath);
 // 封面 basePath：封面本体走 <CoverImage>（astro:assets 才会真正产出资源）
 const coverBasePath = getFileDirFromPath(entry.filePath || "");
 
