@@ -14,9 +14,13 @@ interface Props {
 	description?: string;
 	image: string;
 	basePath?: string;
+	base?: string;
+	emptyIcon?: string;
 	tags?: string[];
 	published?: Date;
 	status?: string;
+	rating?: number;
+	ratingCount?: number;
 	link?: { label: string; icon: string; value: string }[];
 }
 
@@ -26,13 +30,17 @@ const {
 	description,
 	image,
 	basePath = "/",
+	base = "/projects",
+	emptyIcon = "material-symbols:rocket-launch",
 	tags,
 	published,
 	status,
+	rating,
+	ratingCount,
 	link = [],
 } = Astro.props;
 
-const detailUrl = url(`/projects/${id}/`);
+const detailUrl = url(`${base}/${id}/`);
 
 // 状态元数据（标准 key → 本地化 + 配色）
 const statusMeta = status ? getProjectStatusMeta(status) : null;
@@ -68,7 +76,7 @@ const coverClass = gridCoverFullWidth
       />
     ) : (
       <div class="w-full h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-        <Icon name="material-symbols:rocket-launch" class="text-gray-400 text-6xl" />
+        <Icon name={emptyIcon} class="text-gray-400 text-6xl" />
       </div>
     )}
     <!-- 悬浮：变暗 + 箭头（同文章列表网格模式） -->
@@ -107,6 +115,17 @@ const coverClass = gridCoverFullWidth
             <Icon name="material-symbols:calendar-today-outline-rounded" class="text-xl" />
           </div>
           <span class="text-50 text-sm font-medium">{formatDateToYYYYMMDD(published)}</span>
+        </div>
+      )}
+      {rating !== undefined && (
+        <div class="flex items-center">
+          <div class="meta-icon">
+            <Icon name="material-symbols:star-rounded" class="text-xl text-(--primary)" />
+          </div>
+          <span class="text-50 text-sm font-medium">
+            {rating.toFixed(1)}
+            {ratingCount ? ` (${ratingCount})` : ""}
+          </span>
         </div>
       )}
       {visibleTags.length > 0 && (

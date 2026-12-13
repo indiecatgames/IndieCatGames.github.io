@@ -130,14 +130,54 @@ const projectsCollection: ContentCollection<ProjectData> = defineCollection({
 	}),
 });
 
+// Fab 商品：字段与项目一致，另加 Fab 商店元信息，独立集合以便 /fabs/ 单独展示
+type FabData = ProjectData & {
+	fabType?: string;
+	fabRating?: number;
+	fabRatingCount?: number;
+	fabUpdated?: Date;
+};
+
+const fabsCollection: ContentCollection<FabData> = defineCollection({
+	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/fabs" }),
+	schema: z.object({
+		title: z.string(),
+		published: z.date(),
+		draft: z.boolean().optional().default(false),
+		order: z.number().optional(),
+		description: z.string().optional().default(""),
+		image: z.string().optional().default(""),
+		tags: z.array(z.string()).optional().default([]),
+		link: z
+			.array(
+				z.object({
+					label: z.string(),
+					icon: z.string().optional().default(""),
+					value: z.string(),
+				}),
+			)
+			.optional()
+			.default([]),
+		status: z.string().optional().default(""),
+		lang: z.string().optional().default(""),
+		// Fab 商店元信息（取自商品 listing 页）
+		fabType: z.string().optional().default(""),
+		fabRating: z.number().optional(),
+		fabRatingCount: z.number().optional(),
+		fabUpdated: z.date().optional(),
+	}),
+});
+
 export const collections: {
 	dynamic: typeof dynamicCollection;
 	posts: typeof postsCollection;
 	spec: typeof specCollection;
 	projects: typeof projectsCollection;
+	fabs: typeof fabsCollection;
 } = {
 	dynamic: dynamicCollection,
 	posts: postsCollection,
 	spec: specCollection,
 	projects: projectsCollection,
+	fabs: fabsCollection,
 };

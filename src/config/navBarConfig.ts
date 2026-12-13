@@ -16,11 +16,10 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 主页
 	links.push(LinkPresets.Home);
 
-	// Fab 商品（外链）
+	// Fab 商品（站内列表页）
 	links.push({
 		name: "Fab商品",
-		url: "https://www.fab.com/sellers/IndieCat",
-		external: true,
+		url: "/fabs/",
 		icon: "material-symbols:storefront",
 	});
 
