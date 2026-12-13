@@ -22,7 +22,7 @@
 
 > **Unreal ImGui** — Dear ImGui 集成插件。为调试和开发工具提供即时模式 GUI。支持 UE 4.26–5.7。
 >
-> [在 Fab 商店查看](https://www.fab.com/listings/cd5909ef-2540-4a2a-896f-dea38537b51e) · [项目介绍](/projects/unreal-imgui/) · [使用手册](/posts/imgui/overview/)
+> [在 Fab 商店查看](https://www.fab.com/listings/cd5909ef-2540-4a2a-896f-dea38537b51e) · [商品介绍](/fabs/unreal-imgui/) · [使用手册](/posts/imgui/overview/)
 
 > [!TIP] 更多插件开发中
 > 新插件正在积极开发中，敬请期待！
