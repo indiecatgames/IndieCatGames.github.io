@@ -1,0 +1,216 @@
+name: Giscus 评论巡检
+
+# 定时扫描仓库 Discussions（默认只看 General 分类，也就是 giscus 写入的那一栏），
+# 命中 .github/giscus-keywords.txt 词库的评论会被自动折叠（等价于网页上点 Hide，标记为垃圾评论）。
+# 词库由维护者人工补充；本工作流只折叠不删除，误伤可在网页上手动恢复。
+
+on:
+  schedule:
+    - cron: "43 * * * *" # 每小时第 43 分巡检一次（UTC）
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 只报告不处理
+        type: boolean
+        default: false
+      classifier:
+        description: 命中后的处理方式
+        type: choice
+        options: [SPAM, ABUSE, OFF_TOPIC]
+        default: SPAM
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: giscus-moderation
+  cancel-in-progress: false
+
+jobs:
+  moderate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: 扫描命中词库的评论
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CATEGORY_NAME: General
+          KEYWORDS_FILE: .github/giscus-keywords.txt
+          MAX_DISCUSSIONS: "60"
+          MAX_ACTIONS: "30"
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          CLASSIFIER: ${{ inputs.classifier || 'SPAM' }}
+        run: |
+          cat > "$RUNNER_TEMP/giscus-moderation.mjs" <<'EOF'
+          import { readFileSync } from "node:fs";
+
+          async function main() {
+            const {
+              GH_TOKEN,
+              GITHUB_REPOSITORY,
+              CATEGORY_NAME = "General",
+              KEYWORDS_FILE = ".github/giscus-keywords.txt",
+              MAX_DISCUSSIONS = "60",
+              MAX_ACTIONS = "30",
+              DRY_RUN = "false",
+              CLASSIFIER = "SPAM",
+            } = process.env;
+
+            const [owner, name] = GITHUB_REPOSITORY.split("/");
+            const dryRun = DRY_RUN === "true";
+            const maxDiscussions = Number(MAX_DISCUSSIONS);
+            const maxActions = Number(MAX_ACTIONS);
+            const pageSize = 25;
+            const maxCommentPages = 5;
+
+            const keywords = readFileSync(KEYWORDS_FILE, "utf8")
+              .split(/\r?\n/)
+              .map((line) => line.trim())
+              .filter((line) => line && !line.startsWith("#"))
+              .map((line) => line.toLowerCase());
+
+            if (keywords.length === 0) {
+              console.log("词库为空，跳过巡检。");
+              return;
+            }
+
+            const COMMENT_FIELDS = `
+              pageInfo { hasNextPage endCursor }
+              nodes {
+                id
+                url
+                body
+                isMinimized
+                author { login }
+                replies(first: 20) {
+                  nodes { id url body isMinimized author { login } }
+                }
+              }`;
+
+            const DISCOVER = `query ($owner: String!, $name: String!, $count: Int!, $cursor: String) {
+              repository(owner: $owner, name: $name) {
+                discussions(first: $count, after: $cursor, orderBy: { field: UPDATED_AT, direction: DESC }) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes {
+                    id
+                    number
+                    url
+                    category { name }
+                    comments(first: 100) { ${COMMENT_FIELDS} }
+                  }
+                }
+              }
+            }`;
+
+            const MORE_COMMENTS = `query ($id: ID!, $cursor: String) {
+              node(id: $id) {
+                ... on Discussion {
+                  comments(first: 100, after: $cursor) { ${COMMENT_FIELDS} }
+                }
+              }
+            }`;
+
+            const MINIMIZE = `mutation ($id: ID!, $classifier: ReportedContentClassifiers!) {
+              minimizeComment(input: { subjectId: $id, classifier: $classifier }) {
+                minimizedComment { isMinimized }
+              }
+            }`;
+
+            async function gql(query, variables) {
+              const res = await fetch("https://api.github.com/graphql", {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${GH_TOKEN}`,
+                  "Content-Type": "application/json",
+                  "User-Agent": "indiecatgames-giscus-moderation",
+                },
+                body: JSON.stringify({ query, variables }),
+              });
+              const payload = await res.json();
+              if (!res.ok || payload.errors) {
+                throw new Error(
+                  `GraphQL 请求失败（${res.status}）：${JSON.stringify(payload.errors ?? payload).slice(0, 600)}`,
+                );
+              }
+              return payload.data;
+            }
+
+            const hits = [];
+            let scanned = 0;
+
+            function collect(comment, discussion) {
+              if (!comment || comment.isMinimized) return;
+              const text = (comment.body ?? "").toLowerCase();
+              const keyword = keywords.find((word) => text.includes(word));
+              if (keyword) hits.push({ comment, keyword, discussion });
+            }
+
+            let cursor = null;
+            do {
+              const data = await gql(DISCOVER, { owner, name, count: pageSize, cursor });
+              const discussions = data.repository?.discussions;
+              if (!discussions) {
+                throw new Error("仓库未启用 Discussions，或当前令牌无权读取讨论");
+              }
+
+              for (const discussion of discussions.nodes) {
+                if (scanned >= maxDiscussions) break;
+                if (discussion.category?.name !== CATEGORY_NAME) continue;
+                scanned += 1;
+
+                let comments = discussion.comments;
+                for (let page = 0; comments && page < maxCommentPages; page += 1) {
+                  for (const comment of comments.nodes) {
+                    collect(comment, discussion);
+                    for (const reply of comment?.replies?.nodes ?? []) collect(reply, discussion);
+                  }
+                  if (!comments.pageInfo.hasNextPage) break;
+                  const more = await gql(MORE_COMMENTS, {
+                    id: discussion.id,
+                    cursor: comments.pageInfo.endCursor,
+                  });
+                  comments = more?.node?.comments;
+                }
+              }
+
+              cursor = discussions.pageInfo.hasNextPage ? discussions.pageInfo.endCursor : null;
+            } while (cursor && scanned < maxDiscussions);
+
+            if (hits.length === 0) {
+              console.log(`巡检完成：扫描 ${scanned} 个讨论，未发现命中词库的评论。`);
+              return;
+            }
+
+            const toAct = hits.slice(0, maxActions);
+            let acted = 0;
+
+            for (const hit of toAct) {
+              const who = hit.comment.author?.login ?? "ghost";
+              if (dryRun) {
+                console.log(`[dry-run] 命中「${hit.keyword}」：${hit.comment.url}（@${who}）`);
+                continue;
+              }
+              try {
+                await gql(MINIMIZE, { id: hit.comment.id, classifier: CLASSIFIER });
+                acted += 1;
+                console.log(`已折叠（${CLASSIFIER}）：${hit.comment.url}（@${who}）命中「${hit.keyword}」`);
+              } catch (error) {
+                console.log(`::warning::折叠失败 ${hit.comment.url}：${error.message}`);
+              }
+            }
+
+            const skipped = hits.length - toAct.length;
+            console.log(
+              `巡检完成：扫描 ${scanned} 个讨论，命中 ${hits.length} 条，处理 ${dryRun ? 0 : acted} 条${
+                skipped > 0 ? `，超出单次上限跳过 ${skipped} 条（下次继续）` : ""
+              }。`,
+            );
+          }
+
+          await main();
+          EOF
+          node "$RUNNER_TEMP/giscus-moderation.mjs"
