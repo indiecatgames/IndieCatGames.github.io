@@ -48,7 +48,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "Fab 商店产品，为创作者打造",
 
 	// 站点 URL
-	site_url: "https://indiecatgames.github.io",
+	site_url: "https://indiecatgames.edgeone.dev",
 
 	// 站点描述
 	description:
