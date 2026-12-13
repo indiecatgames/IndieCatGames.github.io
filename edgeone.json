@@ -2,5 +2,5 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist",
-  "nodeVersion": "22.23.4"
+  "nodeVersion": "24.5.0"
 }
