@@ -16,48 +16,29 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 主页
 	links.push(LinkPresets.Home);
 
-	// Fab 商品
+	// Fab 商品（外链）
 	links.push({
-		name: "商品",
-		url: "/projects/",
+		name: "Fab商品",
+		url: "https://www.fab.com/sellers/IndieCat",
+		external: true,
 		icon: "material-symbols:storefront",
 	});
 
-	// 文档及其子菜单
+	// 文章及其子菜单
 	links.push({
-		name: "文档",
+		name: "文章",
 		url: "#",
-		icon: "material-symbols:menu-book",
+		icon: "material-symbols:article",
 		children: [
-			{
-				name: "ImGui 手册",
-				url: "/posts/imgui/overview/",
-				icon: "material-symbols:bug-report",
-			},
-			{
-				name: "入门指南",
-				url: "/posts/guide/getting-started/",
-				icon: "material-symbols:rocket-launch",
-			},
-			{
-				name: "安装说明",
-				url: "/posts/guide/installation/",
-				icon: "material-symbols:download",
-			},
-			{
-				name: "常见问题",
-				url: "/posts/guide/faq/",
-				icon: "material-symbols:help",
-			},
+			LinkPresets.Archive,
+			LinkPresets.Categories,
+			LinkPresets.Tags,
+			LinkPresets.Series,
 		],
 	});
 
-	// 开源
-	links.push({
-		name: "开源",
-		url: "/posts/opensource/",
-		icon: "material-symbols:code",
-	});
+	// 项目
+	links.push(LinkPresets.Projects);
 
 	// 游戏
 	links.push({
@@ -73,12 +54,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "material-symbols:info",
 	});
 
-	// GitHub 外链
+	// 链接及其子菜单
 	links.push({
-		name: "GitHub",
-		url: "https://github.com/IndieCatGames",
-		external: true,
-		icon: "fa7-brands:github",
+		name: "链接",
+		url: "#",
+		icon: "material-symbols:link-2-rounded",
+		children: [LinkPresets.Friends, LinkPresets.Guestbook],
 	});
 
 	return { links } as NavBarConfig;
